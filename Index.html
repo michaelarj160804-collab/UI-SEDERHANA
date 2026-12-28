@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOOLS CEK DATA KYB SA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <?!= include('Styles'); ?>
+</head>
+<body data-theme="glass">
+  <div class="bubble bubble-1"></div>
+  <div class="bubble bubble-2"></div>
+
+  <div class="app-container">
+    <div class="header">
+      <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></div>
+        <span>TOOLS CEK DATA KYB SA</span>
+      </div>
+      <div class="header-right">
+        <div class="theme-switch" role="group" aria-label="Pilih tema tampilan">
+          <button type="button" class="theme-btn active" id="themeBtnGlass" onclick="setTheme('glass')">Glass</button>
+          <button type="button" class="theme-btn" id="themeBtnNeu" onclick="setTheme('neumorphism')">Neu</button>
+        </div>
+        <div class="clock-display">
+          <i class="fa-regular fa-clock" aria-hidden="true"></i>
+          <span id="liveClock">00:00:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="top-tabs">
+      <button type="button" class="top-tab" data-tab="troy" onclick="switchMainTab('troy')">TROY / CANVASSING / LEGAL</button>
+      <button type="button" class="top-tab active" data-tab="reonboard" onclick="switchMainTab('reonboard')">Canvassing / Legal Reonboard</button>
+      <button type="button" class="top-tab" data-tab="chope" onclick="switchMainTab('chope')">Chope</button>
+    </div>
+
+    <div class="app-body">
+      <div id="tab-troy" class="hidden">
+        <div class="dev-placeholder">
+          <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+          <h2>MASIH TAHAP PENGEMBANGAN</h2>
+          <p>Menu TROY / CANVASSING / LEGAL sedang dalam proses pengerjaan.</p>
+        </div>
+      </div>
+
+      <div id="tab-chope" class="hidden">
+        <div class="dev-placeholder">
+          <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+          <h2>MASIH TAHAP PENGEMBANGAN</h2>
+          <p>Menu Chope sedang dalam proses pengerjaan.</p>
+        </div>
+      </div>
+
+      <div id="tab-reonboard">
+        <div class="sub-pills">
+          <button type="button" class="sub-pill active" id="pill-opportunity" onclick="switchSubTab('opportunity')">
+            <i class="fa-regular fa-circle-check" aria-hidden="true"></i> OPPORTUNITY
+          </button>
+          <button type="button" class="sub-pill" id="pill-merchant" onclick="switchSubTab('merchant')">
+            <i class="fa-regular fa-circle-check" aria-hidden="true"></i> SMB MERCHANT
+          </button>
+          <button type="button" class="sub-pill" id="pill-store" onclick="switchSubTab('store')">
+            <i class="fa-solid fa-store" aria-hidden="true"></i> SMB STORE
+          </button>
+        </div>
+
+        <div id="sub-opportunity" class="grid-2">
+          <div class="glass-card">
+            <div class="card-title">OPPORTUNITY DETAILS</div>
+
+            <div class="form-group">
+              <label class="form-label" for="oppLink">Masukkan Link Opportunity</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-link left-icon" aria-hidden="true"></i>
+                <input type="text" class="glass-input has-left has-right" id="oppLink" placeholder="https://opportunity.link/...">
+                <button type="button" class="copy-btn" onclick="copyText('oppLink')" aria-label="Salin link opportunity">
+                  <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="btn-cyan" onclick="showToast('Buka Link Zeus (UI siap)')">
+              <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Buka Link Zeus
+            </button>
+
+            <div class="form-group">
+              <label class="form-label" for="oppDesc">Copy Deskripsi Opportunity di Sini</label>
+              <div class="input-wrap">
+                <input type="text" class="glass-input has-right" id="oppDesc" placeholder="Copy Deskripsi Opportunity di Sini">
+                <button type="button" class="copy-btn" onclick="copyText('oppDesc')" aria-label="Salin deskripsi opportunity">
+                  <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label form-label-bold">CEK IDM</label>
+              <div class="idm-picker" id="idmPicker">
+                <button type="button" class="idm-trigger" id="idmTrigger" onclick="toggleIdmMenu(event)" aria-expanded="false">
+                  <span id="idmSelectedLabel">PILIH IDM</span>
+                  <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </button>
+                <div class="idm-menu hidden" id="idmMenu" role="listbox">
+                  <button type="button" class="idm-option" onclick="selectIdmOption('SOLE TO COMPANY', this)">SOLE TO COMPANY</button>
+                  <button type="button" class="idm-option" onclick="selectIdmOption('COMPANY TO COMPANY', this)">COMPANY TO COMPANY</button>
+                  <button type="button" class="idm-option" onclick="selectIdmOption('COMPANY TO SOLE', this)">COMPANY TO SOLE</button>
+                  <button type="button" class="idm-option" onclick="selectIdmOption('SOLE TO SOLE', this)">SOLE TO SOLE</button>
+                </div>
+                <input type="hidden" id="idmValue" value="">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label form-label-bold">VERIFIKASI MCA</label>
+              <div class="chip-row" id="mcaGroup">
+                <button type="button" class="chip-btn active" onclick="selectChip('mcaGroup', this)">BUTUH MCA</button>
+                <button type="button" class="chip-btn" onclick="selectChip('mcaGroup', this)">TIDAK BUTUH MCA</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> CEK FRAUD</div>
+            <div class="fraud-layout">
+              <div class="fraud-btns-col">
+                <div class="form-group">
+                  <span class="form-label">NIK</span>
+                  <button type="button" class="btn-cyan btn-full-start" onclick="showToast('Cek NIK (UI siap)')">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Cek NIK
+                  </button>
+                </div>
+                <div class="form-group">
+                  <span class="form-label">ZEUS ID</span>
+                  <button type="button" class="btn-cyan btn-full-start" onclick="showToast('Cek Zeus ID (UI siap)')">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Cek Zeus ID
+                  </button>
+                </div>
+                <div class="form-group">
+                  <span class="form-label">REKENING</span>
+                  <button type="button" class="btn-cyan btn-full-start" onclick="showToast('Cek Rekening (UI siap)')">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Cek Rekening
+                  </button>
+                </div>
+              </div>
+
+              <div class="fraud-badge-card">
+                <div class="shield-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
+                <div class="fraud-title">VERIFIKASI OTOMATIS</div>
+                <div class="fraud-status">
+                  <i class="fa-regular fa-circle-check" aria-hidden="true"></i> TIDAK TERDETEKSI FRAUD
+                </div>
+                <div class="fraud-sub">Sistem Otomatis • Aman / Terverifikasi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sub-merchant" class="grid-2 hidden">
+          <div class="glass-card">
+            <div class="card-title">INPUT DATA & VALIDASI</div>
+
+            <div class="form-group">
+              <label class="form-label" for="smbLink">Copy Laman SMB Merchant Di Sini (CTRL+A lalu CTRL+V di Sini)</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-link left-icon" aria-hidden="true"></i>
+                <input type="text" class="glass-input has-left has-right" id="smbLink" placeholder="https://merchant.smb.link/...">
+                <button type="button" class="copy-btn" onclick="copyText('smbLink')" aria-label="Salin link SMB merchant">
+                  <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label form-label-bold">NPWP DAN TAX PAYER</span>
+              <div class="input-grid-2">
+                <input type="text" class="glass-input" placeholder="NPWP di SMB Merchant">
+                <input type="text" class="glass-input" placeholder="Tax Payer di SMB Merchant">
+                <input type="text" class="glass-input" placeholder="Copy NPWP">
+                <input type="text" class="glass-input" placeholder="Copy Tax Payer">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label form-label-bold" for="regLine1">REGISTERED LINE 1</label>
+              <input type="text" id="regLine1" class="glass-input" placeholder="Registered Address or Line 1...">
+            </div>
+
+            <div class="input-grid-2">
+              <div class="form-group">
+                <span class="form-label form-label-bold">CEK SALES</span>
+                <button type="button" class="btn-glass" style="width:100%;" onclick="showToast('Cek Data Sales (UI siap)')">
+                  <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Cek Data Sales
+                </button>
+              </div>
+              <div class="form-group">
+                <label class="form-label form-label-bold" for="businessType">BUSINESS TYPE</label>
+                <select id="businessType" class="glass-select">
+                  <option>SMB Merchant</option>
+                  <option>Sole Proprietorship</option>
+                  <option>Company / Badan Usaha</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-title">TERDETEKSI & DOKUMEN</div>
+
+            <div class="adding-row">
+              <span class="form-label form-label-bold">TERDETEKSI ADDING</span>
+              <div class="adding-pill"></div>
+            </div>
+
+            <div class="input-grid-2">
+              <div class="form-group">
+                <label class="form-label form-label-bold" for="copySk1">COPY SK</label>
+                <div class="input-wrap">
+                  <input type="text" class="glass-input has-right" id="copySk1" placeholder="">
+                  <button type="button" class="copy-btn" onclick="copyText('copySk1')" aria-label="Salin SK">
+                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <input type="text" class="glass-input" placeholder="">
+              </div>
+              <div class="form-group">
+                <label class="form-label form-label-bold" for="copyAkta1">COPY AKTA</label>
+                <div class="input-wrap">
+                  <input type="text" class="glass-input has-right" id="copyAkta1" placeholder="">
+                  <button type="button" class="copy-btn" onclick="copyText('copyAkta1')" aria-label="Salin Akta">
+                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <input type="text" class="glass-input" placeholder="">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label form-label-bold">JIKA REJECT CHECKLIST</span>
+              <div class="check-row">
+                <label class="check-name" for="chkKtp">KTP</label>
+                <input type="checkbox" id="chkKtp" class="custom-check">
+                <input type="text" class="glass-input" placeholder="Cek KTP / Alasan KTP">
+              </div>
+              <div class="check-row">
+                <label class="check-name" for="chkNib">NIB</label>
+                <input type="checkbox" id="chkNib" class="custom-check">
+                <input type="text" class="glass-input" placeholder="Cek NIB / Alasan NIB">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sub-store" class="hidden">
+          <div class="dev-placeholder">
+            <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+            <h2>MASIH TAHAP PENGEMBANGAN</h2>
+            <p>Sub menu SMB STORE sedang dalam proses pengerjaan.</p>
+          </div>
+        </div>
+
+        <div id="bottom-panel" class="bottom-panel">
+          <div class="glass-card reason-card">
+            <div class="reason-header">
+              <label class="card-title" for="rejectionReason">REJECTION REASON</label>
+              <span class="char-count" id="charCount">0/500</span>
+            </div>
+            <textarea class="glass-textarea" id="rejectionReason" maxlength="500" placeholder="Enter reason for rejection if applicable..." oninput="updateCharCount()"></textarea>
+          </div>
+
+          <div class="footer-bar">
+            <div class="copyright">copyright by Michael.Jostin</div>
+            <div class="footer-actions">
+              <button type="button" class="btn-glass" onclick="showToast('Draft tersimpan (UI siap)')">Save Draft</button>
+              <button type="button" class="btn-glass" onclick="resetReason()">Cancel</button>
+              <button type="button" class="btn-cyan" onclick="showToast('Decision dikirim (UI siap)')">Submit Decision</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <?!= include('JavaScript'); ?>
+</body>
+</html>
