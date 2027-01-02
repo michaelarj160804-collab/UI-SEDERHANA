@@ -1,0 +1,48 @@
+====================================================================
+PEMBARUAN FUNGSI – TROY MENU
+====================================================================
+
+1. Pemisahan Fitur Unggah Dokumen
+Pisahkan fungsi unggah (upload) antara file KTP dan file Kontrak agar sistem dapat membaca dan memproses masing-masing dokumen dengan fungsi validasi yang berbeda.
+
+2. Penambahan Workspace untuk Pengecekan Multi-Data
+Tambahkan lembar kerja baru berupa Menu Workspace untuk memproses lebih dari satu data sekaligus sekaligus menyimpan hasil pengerjaan yang terhubung dengan sheet referensi (tautan/nama sheet). Pencocokan data dilakukan berdasarkan Account Name pada workspace:
+- Indikator Status: Sebagai contoh, saat data dengan Account Name "Warung Madura" dikerjakan dan disimpan, sistem akan menampilkan bar hijau jika data sesuai, dan bar merah jika tidak sesuai.
+- Penyimpanan & Pratinjau File KTP: Karena Account Name terhubung langsung dengan nama pada KTP, file/pratinjau foto KTP harus disimpan dan dikelompokkan sesuai dengan Brand Name / Account Name yang cocok.
+- Retensi File: Setiap file KTP yang tersimpan dan memiliki pratinjau tidak boleh dihapus secara otomatis oleh sistem hingga pengguna menekan tombol Reset secara manual di dalam workspace.
+
+3. Validasi & Pengelompokan File Kontrak
+Untuk seluruh file kontrak yang diunggah, sistem harus mencocokkan Nama sesuai KTP, Nomor ID/Passport, serta Account Name, kemudian mengelompokkan dan menyimpan file tersebut sesuai dengan masing-masing Account Name.
+
+4. Alur Input Massal Halaman AR & Pengaturan Jumlah Data
+- Pengaturan Kuota Pengecekan: Pada menu Troy, pengguna dapat mengatur jumlah data yang ingin dicek secara dinamis. Fitur tempel (paste) dari hasil salin seluruh halaman AR (Ctrl+A) akan otomatis menampung dan mendeteksi data sesuai jumlah yang telah diatur.
+- Pemetaan Otomatis File KTP: Setelah seluruh data AR terdeteksi oleh fungsi awal, pengguna mengunggah kumpulan file KTP sekaligus. Sistem kemudian akan mencocokkan dan memetakan (auto-reflect) setiap file KTP secara otomatis ke masing-masing data AR yang sesuai.
+
+5. Fitur Simpan Individual ke Workspace
+Pada bagian data AR, sediakan tombol Simpan ke Workspace secara terpisah untuk masing-masing entri sesuai dengan jumlah data yang sedang dicek.
+
+====================================================================
+ALUR PENGECEKAN DATA
+====================================================================
+
+1. Sumber Data AR ([Kepanjangan AR])
+Saat pengguna menyalin (Ctrl+A) dan menempelkan halaman AR, sistem otomatis mengekstrak dan mengisi kolom berikut:
+- Account Name
+- Name
+- Nationality
+- ID/Passport
+- Birth of Date
+- Registered Line 1
+- Postal Code / Kode Pos
+
+2. Validasi File KTP
+Pengguna mengunggah file KTP, kemudian sistem mencocokkan data pada KTP dengan data AR berdasarkan parameter berikut:
+- NIK = ID/Passport
+- Nama = Name
+- Tanggal Lahir = Birth of Date
+
+3. Validasi & Pratinjau File Kontrak (PKS)
+Pengguna mengunggah file kontrak, kemudian sistem mencocokkan Account Name, Name, dan ID/Passport (NIK). Sistem juga menyediakan pratinjau isi PKS yang diringkas—tidak menampilkan keseluruhan isi dokumen, melainkan hanya bagian pencocokan data yang relevan saja.
+
+4. Penyimpanan & Detail Alamat di Workspace
+Data Postal Code / Kode Pos dari halaman AR turut disimpan ke dalam workspace. Saat pengguna mengklik opsi Detail Alamat pada workspace, sistem akan menampilkan kombinasi Registered Line 1 dan Postal Code.
